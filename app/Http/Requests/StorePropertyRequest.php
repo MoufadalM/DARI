@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Requests;
+use Illuminate\Foundation\Http\FormRequest; use Illuminate\Validation\Rule;
+class StorePropertyRequest extends FormRequest { public function authorize(): bool { return $this->user()?->role==='seller'; } public function rules(): array { return ['title'=>'required|string|max:180','type'=>'required|in:apartment,house,villa,studio,land','transaction'=>'required|in:sale,rent','region_id'=>'required|exists:regions,id','city_id'=>['required',Rule::exists('cities','id')->where('region_id',$this->input('region_id'))],'address'=>'required|string|max:255','price'=>'required|numeric|min:0','area'=>'required|integer|min:1','bedrooms'=>'nullable|integer|min:0|max:30','bathrooms'=>'nullable|integer|min:0|max:30','description'=>'required|string|max:5000','images'=>'nullable|array|max:10','images.*'=>'image|mimes:jpg,jpeg,png,webp|max:8192','latitude'=>'nullable|numeric|between:-90,90','longitude'=>'nullable|numeric|between:-180,180']; } }

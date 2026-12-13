@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Requests;
+use Illuminate\Foundation\Http\FormRequest; use Illuminate\Validation\Rule;
+class StoreComplaintRequest extends FormRequest { public function authorize(): bool { return (bool) $this->user(); } public function rules(): array { return ['title'=>'required|string|max:180','category'=>'required|in:proprete,dechets,voirie,eclairage,securite,espaces_verts,voisinage,administratif,autre','region_id'=>'required|exists:regions,id','city_id'=>['required',Rule::exists('cities','id')->where('region_id',$this->input('region_id'))],'address'=>'required|string|max:255','description'=>'required|string|max:5000','images'=>'nullable|array|max:5','images.*'=>'image|mimes:jpg,jpeg,png,webp|max:8192','latitude'=>'nullable|numeric|between:-90,90','longitude'=>'nullable|numeric|between:-180,180']; } }
