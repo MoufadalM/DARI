@@ -3,7 +3,7 @@
 @push('head')<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">@endpush
 @section('content')
     @php($selectedRegion = $regions->firstWhere('id', (int) old('region_id')))
-    <section class="form-page"><span class="eyebrow">VOTRE VOIX COMPTE</span><h1>Améliorons le <em>quartier.</em></h1><p>Décrivez le problème observé. Vous pourrez ensuite suivre son traitement dans votre espace.</p>
+    <section class="form-page"><h1>Améliorons le <em>quartier.</em></h1><p>Décrivez le problème observé. Vous pourrez ensuite suivre son traitement dans votre espace.</p>
         <form class="form-card" method="post" enctype="multipart/form-data" action="{{ route('complaints.store') }}" data-city-endpoint="{{ url('/regions') }}">
             @csrf
             <div class="form-grid">

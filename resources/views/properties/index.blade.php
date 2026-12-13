@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Annonces immobilières — DARI')
 @section('content')
-    <section class="page-intro"><span class="eyebrow">LE BON ENDROIT VOUS ATTEND</span><h1>Explorez les <em>annonces.</em></h1><p>Des lieux à vivre, partout au Maroc.</p></section>
+    <section class="page-intro"><h1>Explorez les <em>annonces.</em></h1></section>
     <form class="filter-bar" method="get">
         <x-select name="transaction" label="Transaction" label-class="sr-only" placeholder="Acheter ou louer" :options="['sale' => 'À vendre', 'rent' => 'À louer']" :value="request('transaction')" />
         <x-select name="type" label="Type de bien" label-class="sr-only" placeholder="Tous les biens" :options="['apartment' => 'Appartement', 'house' => 'Maison', 'villa' => 'Villa', 'studio' => 'Studio', 'land' => 'Terrain']" :value="request('type')" />

@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -19,9 +20,14 @@ class AuthController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
-        $request->merge([
-            'phone' => User::normalizeMoroccanPhone($request->input('phone')),
-        ]);
+        $phoneInput = (string) $request->input('phone', '');
+        if (preg_match('/^0[5-7]\d{8}$/D', $phoneInput) !== 1) {
+            throw ValidationException::withMessages([
+                'phone' => 'Le numéro doit contenir exactement 10 chiffres et commencer par 05, 06 ou 07.',
+            ]);
+        }
+
+        $request->merge(['phone' => User::normalizeMoroccanPhone($phoneInput)]);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -62,7 +68,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+        return $this->redirectAfterAuthentication();
     }
 
     public function logout(Request $request): RedirectResponse

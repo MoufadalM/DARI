@@ -3,6 +3,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('.nav-links');
     toggle?.addEventListener('click', () => nav.classList.toggle('open'));
 
+    const profileMenu = document.querySelector('.nav-profile-menu');
+    if (profileMenu) {
+        document.addEventListener('click', (event) => {
+            if (!profileMenu.contains(event.target)) profileMenu.open = false;
+        });
+
+        profileMenu.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && profileMenu.open) {
+                profileMenu.open = false;
+                profileMenu.querySelector('summary')?.focus();
+            }
+        });
+    }
+
     const submit = document.querySelector('#search-submit');
     submit?.addEventListener('click', (event) => {
         event.preventDefault();

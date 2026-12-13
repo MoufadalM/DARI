@@ -44,8 +44,20 @@ class ConversationController extends Controller
 
     public function start(Request $request, Property $property): RedirectResponse
     {
+        if ($property->user_id === $request->user()->id) {
+            $conversation = $property->conversations()
+                ->where('seller_id', $request->user()->id)
+                ->latest('updated_at')
+                ->first();
+
+            if ($conversation) {
+                return redirect()->route('messages.show', $conversation);
+            }
+
+            return redirect()->route('messages.index')->with('success', 'Aucun acheteur n’a encore démarré de conversation pour cette annonce.');
+        }
+
         abort_unless($property->status === 'available', 404);
-        abort_if($property->user_id === $request->user()->id, 403, 'Vous ne pouvez pas contacter votre propre annonce.');
 
         $conversation = Conversation::firstOrCreate([
             'property_id' => $property->id,

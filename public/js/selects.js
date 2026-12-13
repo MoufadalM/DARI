@@ -69,16 +69,32 @@
         closeAll(wrapper);
         const trigger = wrapper.querySelector('.dari-select-trigger');
         const panel = wrapper.querySelector('.dari-select-panel');
+        const targetPanelHeight = Math.max(96, Math.min(350, window.innerHeight - 24));
+        const rect = trigger.getBoundingClientRect();
+        const navBottom = document.querySelector('.nav')?.getBoundingClientRect().bottom || 0;
+        const safeTop = Math.max(12, navBottom + 12);
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const scrollDistance = Math.min(
+            Math.max(0, targetPanelHeight + 16 - spaceBelow),
+            Math.max(0, rect.top - safeTop),
+        );
+
+        if (scrollDistance > 0) {
+            window.scrollBy(0, scrollDistance);
+        }
+
+        const positionedRect = trigger.getBoundingClientRect();
+        const availableBelow = window.innerHeight - positionedRect.bottom - 12;
+        const maxPanelHeight = Math.max(96, Math.min(targetPanelHeight, availableBelow));
+        panel.style.setProperty('--dari-select-max-height', `${maxPanelHeight}px`);
+
         if (typeof panel.showPopover === 'function') {
-            const rect = trigger.getBoundingClientRect();
-            const width = Math.min(rect.width, window.innerWidth - 24);
-            const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
-            const below = window.innerHeight - rect.bottom - 16;
-            const top = below < 180 && rect.top > below ? Math.max(12, rect.top - 350) : rect.bottom + 7;
+            const width = Math.min(positionedRect.width, window.innerWidth - 24);
+            const left = Math.max(12, Math.min(positionedRect.left, window.innerWidth - width - 12));
             panel.style.position = 'fixed';
             panel.style.left = `${left}px`;
             panel.style.right = 'auto';
-            panel.style.top = `${top}px`;
+            panel.style.top = `${positionedRect.bottom + 7}px`;
             panel.style.bottom = 'auto';
             panel.style.width = `${width}px`;
             try { panel.showPopover(); } catch { /* CSS positioning remains as a fallback. */ }

@@ -18,6 +18,5 @@
     <a href="{{ route('search.land') }}" class="buyer-card"><span class="service-icon green">▧</span><span class="service-number">03 / IMAGINER</span><h2>LOT</h2><p>Trouvez le terrain où vos idées prendront forme.</p><span class="card-arrow">↗</span></a>
     <a href="{{ route('complaints.create') }}" class="buyer-card"><span class="service-icon pink">♧</span><span class="service-number">04 / AGIR</span><h2>RÉCLAMATION</h2><p>Un quartier meilleur se construit ensemble.</p><span class="card-arrow">↗</span></a>
 </section>
-<a class="map-round" href="{{ route('map') }}"><span>⌖</span></a>
-<p class="map-label">EXPLORER SUR LA CARTE</p>
+
 @endsection

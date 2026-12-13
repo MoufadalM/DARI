@@ -19,6 +19,13 @@
             <a class="{{ $role === 'seller' ? 'selected' : '' }}" href="{{ route('register', ['role' => 'seller']) }}">↗ <span><b>Vendeur</b><small>Je publie un bien</small></span></a>
         </div>
 
+        @error('google')<div class="notice google-notice">{{ $message }}</div>@enderror
+        <a class="google-signin-button" href="{{ route('login.google', ['role' => $role]) }}"><span class="google-mark" aria-hidden="true">G</span>Continuer avec Google</a>
+        @unless(config('services.google.client_id') && config('services.google.client_secret'))
+            <small class="field-hint google-setup-hint">Google nécessite la configuration OAuth du site.</small>
+        @endunless
+        <div class="auth-divider"><span>ou créer un compte avec email</span></div>
+
         <form method="post" action="{{ route('register.store') }}">
             @csrf
             <input type="hidden" name="role" value="{{ in_array($role, ['buyer', 'seller'], true) ? $role : 'buyer' }}">
@@ -32,10 +39,10 @@
             </label>
             @error('email')<small class="error">{{ $message }}</small>@enderror
 
-            <label>Numéro de téléphone marocain
-                <input name="phone" type="tel" value="{{ old('phone') }}" required autocomplete="tel" inputmode="tel" minlength="10" maxlength="20" pattern="(?:\+212\s*|0)[5-7][0-9\s().-]{8,16}" placeholder="+212 6 12 34 56 78 ou 06 12 34 56 78">
+            <label>Numéro marocain (10 chiffres)
+                <input name="phone" type="tel" value="{{ old('phone') }}" required autocomplete="tel-national" inputmode="numeric" minlength="10" maxlength="10" pattern="0[5-7][0-9]{8}" placeholder="0612345678" title="Saisissez exactement 10 chiffres, par exemple 0612345678">
             </label>
-            <small class="field-hint">Utilisé pour les contacts liés à vos annonces. Ex. +212 6 12 34 56 78.</small>
+            <small class="field-hint">Utilisé pour les contacts liés à vos annonces. Saisissez les 10 chiffres sans espaces. Exemple : 0612345678.</small>
             @error('phone')<small class="error">{{ $message }}</small>@enderror
 
             <label>Mot de passe

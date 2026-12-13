@@ -3,7 +3,7 @@
 @push('head')<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">@endpush
 @section('content')
     @php($selectedRegion = $regions->firstWhere('id', (int) old('region_id', $property->region_id ?? 0)))
-    <section class="form-page"><span class="eyebrow">ESPACE VENDEUR</span><h1>{{ isset($property) ? 'Modifier votre' : 'Publier un' }} <em>bien.</em></h1><p>Les champs marqués d’un * sont obligatoires.</p>
+    <section class="form-page"><h1>{{ isset($property) ? 'Modifier votre' : 'Publier un' }} <em>bien.</em></h1><p>Les champs marqués d’un * sont obligatoires.</p>
         <form class="form-card" method="post" enctype="multipart/form-data" action="{{ isset($property) ? route('properties.update', $property) : route('properties.store') }}" data-city-endpoint="{{ url('/regions') }}">
             @csrf @if (isset($property)) @method('PUT') @endif
             <div class="form-grid">

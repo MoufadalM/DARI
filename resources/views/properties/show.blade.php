@@ -52,21 +52,39 @@
                 </div>
             </div>
 
-            @if($sellerPhone)
-                <a class="seller-phone" href="tel:{{ $sellerPhone }}">{{ $formattedPhone }}</a>
-                <button class="phone-copy" type="button" data-copy-phone="{{ $sellerPhone }}">Copier le numéro</button>
+            <div class="seller-phone-row">
+                @if($sellerPhone)
+                    <a class="seller-phone" href="tel:{{ $sellerPhone }}">{{ $formattedPhone }}</a>
+                    <button class="seller-copy-button" type="button" data-copy-phone="{{ $sellerPhone }}" aria-label="Copier le numéro" title="Copier le numéro">📋</button>
+                @else
+                    <p class="seller-phone-missing">Le vendeur n’a pas renseigné de numéro de téléphone.</p>
+                @endif
                 <span class="sr-only" data-copy-feedback aria-live="polite"></span>
-            @else
-                <p class="seller-phone-missing">Le vendeur n’a pas renseigné de numéro de téléphone.</p>
-            @endif
+                @auth
+                    @if(auth()->id() === $seller->id)
+                        <form class="seller-message-form" method="post" action="{{ route('messages.start', $property) }}">
+                            @csrf
+                            <button class="seller-message-button" type="submit" aria-label="Ouvrir la conversation de cette annonce" title="Ouvrir la conversation de cette annonce">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 7.9 7.4 4.5"/></svg>
+                            </button>
+                        </form>
+                    @elseif($property->status === 'available')
+                        <form class="seller-message-form" method="post" action="{{ route('messages.start', $property) }}">
+                            @csrf
+                            <button class="seller-message-button" type="submit" aria-label="Envoyer un message au vendeur" title="Envoyer un message au vendeur">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 7.9 7.4 4.5"/></svg>
+                            </button>
+                        </form>
+                    @endif
+                @elseif($property->status === 'available')
+                    <a class="seller-message-button" href="{{ route('login') }}" aria-label="Connectez-vous pour envoyer un message" title="Connectez-vous pour envoyer un message">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 7.9 7.4 4.5"/></svg>
+                    </a>
+                @endauth
+            </div>
 
             @auth
-                @if(auth()->id() !== $seller->id && $property->status === 'available')
-                    <form method="post" action="{{ route('messages.start', $property) }}">
-                        @csrf
-                        <button class="btn btn-primary full" type="submit">Contacter le vendeur <span>→</span></button>
-                    </form>
-                @elseif(auth()->id() === $seller->id)
+                @if(auth()->id() === $seller->id)
                     <a class="btn btn-outline full" href="{{ route('properties.edit', $property) }}">Gérer mon annonce</a>
                 @endif
             @else
