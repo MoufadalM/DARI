@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'DARI — Habiter autrement')</title>
+    <title>@yield('title', 'Khadamati — Habiter autrement')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/khadamati-logo.jpeg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/dari.css') }}">
@@ -14,7 +15,7 @@
 </head>
 <body>
     <header class="nav">
-        <a class="brand" href="{{ route('home') }}"><span class="brand-mark">D</span>DARI<span class="brand-dot">.</span></a>
+        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('images/khadamati-logo.jpeg') }}" alt=""><span>khadamati</span></a>
         <button class="menu-toggle" aria-label="Menu">☰</button>
         @auth
             @php($unreadMessages = auth()->user()->unreadMessagesCount())
@@ -67,9 +68,9 @@
     </main>
 
     <footer class="footer">
-        <a class="brand" href="{{ route('home') }}"><span class="brand-mark">D</span>DARI<span class="brand-dot">.</span></a>
+        <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('images/khadamati-logo.jpeg') }}" alt=""><span>khadamati</span></a>
         <p>Le Maroc, chez vous. Immobilier et citoyenneté réunis.</p>
-        <span>© {{ date('Y') }} DARI</span>
+        <span>© {{ date('Y') }} khadamati</span>
     </footer>
     @if(request()->routeIs('properties.index'))
         <a class="map-fab" href="{{ route('map') }}" aria-label="Explorer la carte" title="Explorer la carte">

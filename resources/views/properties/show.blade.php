@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $property->title.' — DARI')
+@section('title', $property->title.' — Khadamati')
 
 @section('content')
 @php

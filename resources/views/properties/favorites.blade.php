@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mes coups de cœur — DARI')
+@section('title', 'Mes coups de cœur — Khadamati')
 
 @section('content')
 <section class="page-intro">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Messages — DARI')
+@section('title', 'Messages — Khadamati')
 
 @section('content')
 @php
@@ -13,7 +13,7 @@
 
 <section class="inbox-page">
     <div class="inbox-heading">
-        <div><span class="eyebrow">ÉCHANGES DARI</span><h1>Messagerie</h1></div>
+        <div><span class="eyebrow">ÉCHANGES Khadamati</span><h1>Messagerie</h1></div>
         <span class="inbox-unread">{{ $unreadCount }} message{{ $unreadCount === 1 ? '' : 's' }} non lu{{ $unreadCount === 1 ? '' : 's' }}</span>
     </div>
 

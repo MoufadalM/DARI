@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Carte des annonces — DARI')
+@section('title', 'Carte des annonces — Khadamati')
 @push('head')<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">@endpush
 @section('content')
     <section class="page-intro"><span class="eyebrow">EXPLOREZ LE MAROC</span><h1>Les annonces <em>sur la carte.</em></h1><p class="map-legend"><span><i class="map-legend-swatch map-legend-rent"></i> À louer</span><span><i class="map-legend-swatch map-legend-sale"></i> À vendre</span></p></section>

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', isset($property) ? 'Modifier l’annonce — DARI' : 'Publier une annonce — DARI')
+@section('title', isset($property) ? 'Modifier l’annonce — Khadamati' : 'Publier une annonce — Khadamati')
 @push('head')<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">@endpush
 @section('content')
     @php($selectedRegion = $regions->firstWhere('id', (int) old('region_id', $property->region_id ?? 0)))

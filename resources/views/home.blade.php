@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Accueil — DARI')
+@section('title', 'Accueil — Khadamati')
 
 @section('content')
     <section class="hero" style="--hero-image: url('{{ asset('images/hero-villa.jpg') }}')">
         <div class="hero-copy">
-            <h1>Trouvez votre futur<br>chez-vous avec <em>DARI</em></h1>
+            <h1>Trouvez votre futur<br>chez-vous avec <em>Khadamati</em></h1>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="{{ route('properties.index', ['transaction' => 'sale']) }}">⌕ &nbsp; Acheter un bien</a>
                 <a class="btn btn-outline" href="{{ route('register', ['role' => 'seller']) }}">＋ &nbsp; Publier une annonce</a>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mon tableau de bord — DARI')
+@section('title', 'Mon tableau de bord — Khadamati')
 
 @section('content')
 @php($unreadMessages = auth()->user()->unreadMessagesCount())

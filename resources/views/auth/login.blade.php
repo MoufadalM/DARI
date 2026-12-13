@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Connexion — DARI')
+@section('title', 'Connexion — Khadamati')
 @section('content')
 <section class="auth-wrap">
     <div class="auth-side"><span class="eyebrow">HEUREUX DE VOUS REVOIR</span><h1>Votre espace,<br>votre <em>prochain projet.</em></h1><p>Retrouvez vos annonces, vos démarches et vos coups de cœur.</p></div>
@@ -22,7 +22,7 @@
             <button class="btn btn-primary full">Se connecter <span>→</span></button>
         </form>
         <p class="auth-foot"><a href="{{ route('password.request') }}">Mot de passe oublié ?</a></p>
-        <p class="auth-foot">Nouveau sur DARI ? <a href="{{ route('register') }}">Créer un compte</a></p>
+        <p class="auth-foot">Nouveau sur Khadamati ? <a href="{{ route('register') }}">Créer un compte</a></p>
     </div>
 </section>
 @endsection

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Réclamations — Administration DARI')
+@section('title', 'Réclamations — Administration Khadamati')
 @section('content')
     <section class="form-page"><span class="eyebrow">ADMINISTRATION</span><h1>Suivre les <em>réclamations.</em></h1>
         <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Signalement</th><th>Utilisateur</th><th>Lieu</th><th>Statut</th><th>Mettre à jour</th></tr></thead><tbody>

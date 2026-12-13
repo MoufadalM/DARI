@@ -1048,4 +1048,6 @@ label input:focus, label select:focus, label textarea:focus, .profile-card input
 .nav-favorites-cart:hover { transform: translateY(-1px); background: rgba(255, 255, 255, .68); color: #104b77; }
 .nav-favorites-cart svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 .nav-favorites-count { position: absolute; top: -5px; right: -5px; display: grid; min-width: 20px; height: 20px; place-items: center; padding: 0 5px; border: 2px solid #83d3ed; border-radius: 999px; background: #2178b5; color: #fff; font: 700 10px/1 'DM Sans', sans-serif; }
+.brand-logo { display: block; width: 38px; height: 38px; flex: none; border-radius: 50%; object-fit: cover; }
+.brand span { color: inherit; font-size: 21px; font-weight: 800; letter-spacing: -.045em; }
 @media (max-width: 760px) { .nav-profile-menu .nav-profile-trigger { width: 36px; height: 36px; padding: 0; } }

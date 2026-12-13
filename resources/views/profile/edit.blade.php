@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Mon profil — DARI')
+@section('title', 'Mon profil — Khadamati')
 
 @section('content')
 <section class="profile-page">
     <span class="eyebrow">VOS INFORMATIONS</span>
     <h1>Paramètres du profil</h1>
-    <p>Vos coordonnées sont utilisées sur vos annonces et dans vos conversations DARI.</p>
+    <p>Vos coordonnées sont utilisées sur vos annonces et dans vos conversations Khadamati.</p>
 
     <form class="profile-card" method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data">
         @csrf

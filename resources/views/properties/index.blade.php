@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Annonces immobilières — DARI')
+@section('title', 'Annonces immobilières — Khadamati')
 @section('content')
     <section class="page-intro"><h1>Explorez les <em>annonces.</em></h1></section>
     <form class="filter-bar" method="get">

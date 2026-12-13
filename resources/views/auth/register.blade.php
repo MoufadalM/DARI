@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Créer mon compte — DARI')
+@section('title', 'Créer mon compte — Khadamati')
 
 @section('content')
 <section class="auth-wrap">
@@ -13,7 +13,7 @@
 
     <div class="auth-card">
         <span class="eyebrow">CRÉER UN COMPTE</span>
-        <h2>Rejoignez DARI</h2>
+        <h2>Rejoignez Khadamati</h2>
         <div class="role-choice">
             <a class="{{ $role === 'buyer' ? 'selected' : '' }}" href="{{ route('register', ['role' => 'buyer']) }}">⌂ <span><b>Acheteur</b><small>Je cherche un bien</small></span></a>
             <a class="{{ $role === 'seller' ? 'selected' : '' }}" href="{{ route('register', ['role' => 'seller']) }}">↗ <span><b>Vendeur</b><small>Je publie un bien</small></span></a>

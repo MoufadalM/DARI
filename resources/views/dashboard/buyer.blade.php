@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Mon espace — DARI')
+@section('title', 'Mon espace — Khadamati')
 
 @section('content')
 @php($unreadMessages = auth()->user()->unreadMessagesCount())
 <section class="dash-head">
-    <span class="eyebrow">VOTRE ESPACE DARI</span>
+    <span class="eyebrow">VOTRE ESPACE Khadamati</span>
     <h1>Bonjour {{ Str::before(auth()->user()->name, ' ') }}<em>.</em></h1>
     <p>Qu’est-ce qui vous amène aujourd’hui ?</p>
 </section>
